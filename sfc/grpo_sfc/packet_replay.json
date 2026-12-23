@@ -1,0 +1,18 @@
+{
+  "countdown": {
+    "positions": 127,
+    "mean_bytes": 79.71653543307086,
+    "p95_bytes": 84.0,
+    "max_bytes": 84,
+    "max_abs_weight_error": 0.0,
+    "median_pack_us": 99.25011545419693
+  },
+  "gsm8k": {
+    "positions": 128,
+    "mean_bytes": 78.4921875,
+    "p95_bytes": 83.0,
+    "max_bytes": 84,
+    "max_abs_weight_error": 0.0,
+    "median_pack_us": 98.7079693004489
+  }
+}

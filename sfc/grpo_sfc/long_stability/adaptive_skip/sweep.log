@@ -1,0 +1,11 @@
+START seed0-adaptive-skip
+DONE seed0-adaptive-skip update_and_eval_parity=True
+START seed1-adaptive-skip
+DONE seed1-adaptive-skip update_and_eval_parity=True
+START seed2-adaptive-skip
+DONE seed2-adaptive-skip update_and_eval_parity=True
+START seed3-adaptive-skip
+DONE seed3-adaptive-skip update_and_eval_parity=True
+START seed4-adaptive-skip
+DONE seed4-adaptive-skip update_and_eval_parity=True
+SWEEP FINISHED failed=0

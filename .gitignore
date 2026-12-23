@@ -1,0 +1,24 @@
+/docs/*
+
+# Local Python environment and caches
+/.venv/
+__pycache__/
+*.py[cod]
+.ruff_cache/
+.pytest_cache/
+.cache/
+.DS_Store
+
+# Downloaded models and datasets
+/.models/
+/models/
+/data/**/*.parquet
+/data/**/*.jsonl
+/data/**/*.npz
+
+# Local reruns and generated checkpoints
+/sfc/reproduction/
+*.pid
+*.safetensors
+!/sfc/countdown_grpo.safetensors
+!/sfc/grpo_sfc/long_stability/seed0-sfc-head.safetensors

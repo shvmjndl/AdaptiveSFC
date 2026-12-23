@@ -1,0 +1,109 @@
+{
+  "seed": 123,
+  "auxiliary_seeds": 5,
+  "positions_per_prompt": 16,
+  "model": "Qwen3-0.6B",
+  "trainer_logit_scale": 1.25,
+  "countdown": {
+    "prompts": 64,
+    "positions": 1000,
+    "expected_mse_prompt_mean": {
+      "iid24": 0.008057521063341396,
+      "fixed8_8": 6.424729597131245e-05,
+      "best_iid": 6.133593212438234e-05,
+      "grid8_8": 3.9031531806340555e-05,
+      "adaptive": 3.351100397387827e-05,
+      "adaptive65": 0.00013279095568148234,
+      "mc32": 0.006043140797506047,
+      "mc128": 0.0015107851993765118,
+      "mc512": 0.00037769629984412794,
+      "modeled128": 2.7446399430694374e-10
+    },
+    "adaptive_over_fixed_95pct": [
+      0.4900873424907794,
+      0.5497827124113299
+    ],
+    "measured_mse_position_mean": {
+      "fixed": 6.529217602728704e-05,
+      "adaptive": 3.417840253697973e-05
+    },
+    "median_encode_us": {
+      "fixed": 985.0835,
+      "adaptive": 1063.5835
+    },
+    "bridge": {
+      "raw_bytes": 64,
+      "packed_mean_bytes": 5.9742,
+      "max_bytes": 50,
+      "p95_bytes": 22.0,
+      "max_update_error": 5.551115123125783e-16,
+      "median_pack_us": 2.333,
+      "nine_mean_bytes": 6.3004,
+      "nine_max_bytes": 50,
+      "mean_variance_removed": 0.002319487269495415,
+      "raw_variance": 0.020799038009778534,
+      "loo_variance": 0.018302462277289797,
+      "nine_variance": 0.018261512535135405,
+      "max_loo_error": 6.661338147750939e-16,
+      "hybrid_variance": 0.018433756660842095,
+      "hybrid_mean_bytes": 14.4096,
+      "hybrid_max_bytes": 50,
+      "balanced12_variance": 0.01401460500917369,
+      "direct12_variance": 0.01389835158084488,
+      "complete12_variance": 0.013994712200937011,
+      "ordered12_bytes": 39.7352,
+      "ordered12_max": 54
+    }
+  },
+  "gsm8k": {
+    "prompts": 64,
+    "positions": 1024,
+    "expected_mse_prompt_mean": {
+      "iid24": 0.007136352797465835,
+      "fixed8_8": 3.3963658359349947e-05,
+      "best_iid": 3.0088295388979014e-05,
+      "grid8_8": 1.993128936848812e-05,
+      "adaptive": 1.7978549272743516e-05,
+      "adaptive65": 9.014519395707021e-05,
+      "mc32": 0.0053522645980993745,
+      "mc128": 0.0013380661495248436,
+      "mc512": 0.0003345165373812109,
+      "modeled128": 3.090169091350487e-10
+    },
+    "adaptive_over_fixed_95pct": [
+      0.49903567734979004,
+      0.5622040262588592
+    ],
+    "measured_mse_position_mean": {
+      "fixed": 3.454270844208437e-05,
+      "adaptive": 1.7922304397774425e-05
+    },
+    "median_encode_us": {
+      "fixed": 790.3335,
+      "adaptive": 862.979
+    },
+    "bridge": {
+      "raw_bytes": 64,
+      "packed_mean_bytes": 5.2423828125,
+      "max_bytes": 57,
+      "p95_bytes": 22.0,
+      "max_update_error": 5.551115123125783e-16,
+      "median_pack_us": 2.333,
+      "nine_mean_bytes": 5.525390625,
+      "nine_max_bytes": 57,
+      "mean_variance_removed": 0.002032875246543437,
+      "raw_variance": 0.018766969500025776,
+      "loo_variance": 0.016648702877718365,
+      "nine_variance": 0.016606370019211496,
+      "max_loo_error": 5.551115123125783e-16,
+      "hybrid_variance": 0.01632538715906628,
+      "hybrid_mean_bytes": 13.939453125,
+      "hybrid_max_bytes": 57,
+      "balanced12_variance": 0.012100735971095691,
+      "direct12_variance": 0.011994783176277207,
+      "complete12_variance": 0.012092950038859998,
+      "ordered12_bytes": 39.4953125,
+      "ordered12_max": 58
+    }
+  }
+}

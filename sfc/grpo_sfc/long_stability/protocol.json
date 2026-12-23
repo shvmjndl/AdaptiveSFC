@@ -1,0 +1,20 @@
+{
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "methods": [
+    "sfc-head",
+    "sfc-top-adaptive"
+  ],
+  "steps": 64,
+  "eval_every": 8,
+  "lag": 8,
+  "lr": 2e-05,
+  "initial_adapter": "sfc/countdown_grpo.safetensors",
+  "sustained_drop_solves": 48,
+  "sustained_drop_checks": 2
+}

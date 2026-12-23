@@ -1,0 +1,11 @@
+START sfc/grpo_sfc/long_stability/iid128/seed0-sfc-iid128
+DONE sfc/grpo_sfc/long_stability/iid128/seed0-sfc-iid128
+START sfc/grpo_sfc/long_stability/iid128/seed1-sfc-iid128
+DONE sfc/grpo_sfc/long_stability/iid128/seed1-sfc-iid128
+START sfc/grpo_sfc/long_stability/iid128/seed2-sfc-iid128
+DONE sfc/grpo_sfc/long_stability/iid128/seed2-sfc-iid128
+START sfc/grpo_sfc/long_stability/iid128/seed3-sfc-iid128
+DONE sfc/grpo_sfc/long_stability/iid128/seed3-sfc-iid128
+START sfc/grpo_sfc/long_stability/iid128/seed4-sfc-iid128
+DONE sfc/grpo_sfc/long_stability/iid128/seed4-sfc-iid128
+IID128 FINISHED (failed=0)

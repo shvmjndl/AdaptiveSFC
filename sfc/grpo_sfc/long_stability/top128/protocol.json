@@ -1,0 +1,20 @@
+{
+  "adaptive_results": [
+    "sfc/grpo_sfc/long_stability/seed0-sfc-top-adaptive.json",
+    "sfc/grpo_sfc/long_stability/seed1-sfc-top-adaptive.json",
+    "sfc/grpo_sfc/long_stability/seed2-sfc-top-adaptive.json",
+    "sfc/grpo_sfc/long_stability/seed3-sfc-top-adaptive.json",
+    "sfc/grpo_sfc/long_stability/seed4-sfc-top-adaptive.json"
+  ],
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "steps": 64,
+  "eval_every": 8,
+  "sustained_drop_solves": 48,
+  "sustained_drop_checks": 2
+}

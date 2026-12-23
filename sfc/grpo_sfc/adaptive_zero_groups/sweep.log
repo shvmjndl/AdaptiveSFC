@@ -1,0 +1,11 @@
+WAITING for existing diagnostics and parity check
+PARITY VERIFIED
+START sfc/grpo_sfc/adaptive_zero_groups/seed0-eager
+DONE sfc/grpo_sfc/adaptive_zero_groups/seed0-eager
+START sfc/grpo_sfc/adaptive_zero_groups/seed0-deferred
+DONE sfc/grpo_sfc/adaptive_zero_groups/seed0-deferred
+START sfc/grpo_sfc/adaptive_zero_groups/seed1-deferred
+DONE sfc/grpo_sfc/adaptive_zero_groups/seed1-deferred
+START sfc/grpo_sfc/adaptive_zero_groups/seed1-eager
+DONE sfc/grpo_sfc/adaptive_zero_groups/seed1-eager
+COMPARISON FINISHED

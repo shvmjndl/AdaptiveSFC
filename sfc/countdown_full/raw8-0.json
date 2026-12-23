@@ -1,0 +1,2074 @@
+{
+  "config": {
+    "steps": 200,
+    "lag": 32,
+    "warm_steps": 128,
+    "prompts": 2,
+    "group": 8,
+    "limit": 512,
+    "context": 512,
+    "dataset_size": 20000,
+    "holdout": 64,
+    "eval_samples": 2,
+    "eval_every": 25,
+    "checkpoint_every": 5,
+    "layers": 4,
+    "lr": 0.0001,
+    "clip_norm": 1.0,
+    "split_seed": 908,
+    "model": "Qwen3-0.6B",
+    "holdout_rows": [
+      252647,
+      203407,
+      163214,
+      203492,
+      165824,
+      68274,
+      416918,
+      130740,
+      53585,
+      471537,
+      480758,
+      373501,
+      133119,
+      471131,
+      13552,
+      253701,
+      108703,
+      432698,
+      431956,
+      58928,
+      172972,
+      170819,
+      124511,
+      119686,
+      11836,
+      49761,
+      355889,
+      265603,
+      212081,
+      172283,
+      201685,
+      65433,
+      29129,
+      437940,
+      58208,
+      291669,
+      412858,
+      120288,
+      200223,
+      176787,
+      438306,
+      178956,
+      428806,
+      7621,
+      294664,
+      24960,
+      368490,
+      191848,
+      396328,
+      95668,
+      391363,
+      364449,
+      255344,
+      468253,
+      179290,
+      295849,
+      155585,
+      446967,
+      152085,
+      23571,
+      18878,
+      400447,
+      338210,
+      18606
+    ]
+  },
+  "seed": 0,
+  "method": "raw8",
+  "rounds": [
+    {
+      "rows": [
+        249242,
+        21347
+      ],
+      "solves": 0,
+      "mixed_groups": 0,
+      "tokens": 623,
+      "bytes": 39872,
+      "max_bytes": 64,
+      "loss": null,
+      "grad_norm": null,
+      "rollout_seconds": 7.23991991719231
+    },
+    {
+      "rows": [
+        415364,
+        74642
+      ],
+      "solves": 1,
+      "mixed_groups": 1,
+      "tokens": 615,
+      "bytes": 39360,
+      "max_bytes": 64,
+      "loss": -0.0026509606741308197,
+      "grad_norm": 0.2083820253610611,
+      "rollout_seconds": 7.261114459019154
+    },
+    {
+      "rows": [
+        245985,
+        38857
+      ],
+      "solves": 2,
+      "mixed_groups": 1,
+      "tokens": 1054,
+      "bytes": 67456,
+      "max_bytes": 64,
+      "loss": -0.02119168927592616,
+      "grad_norm": 0.2028283178806305,
+      "rollout_seconds": 12.913342041894794
+    },
+    {
+      "rows": [
+        485168,
+        250357
+      ],
+      "solves": 0,
+      "mixed_groups": 0,
+      "tokens": 225,
+      "bytes": 14400,
+      "max_bytes": 64,
+      "loss": null,
+      "grad_norm": null,
+      "rollout_seconds": 2.8126602091360837
+    },
+    {
+      "rows": [
+        313919,
+        195966
+      ],
+      "solves": 0,
+      "mixed_groups": 0,
+      "tokens": 628,
+      "bytes": 40192,
+      "max_bytes": 64,
+      "loss": null,
+      "grad_norm": null,
+      "rollout_seconds": 7.251832833047956
+    },
+    {
+      "rows": [
+        431097,
+        380295
+      ],
+      "solves": 0,
+      "mixed_groups": 0,
+      "tokens": 1047,
+      "bytes": 67008,
+      "max_bytes": 64,
+      "loss": null,
+      "grad_norm": null,
+      "rollout_seconds": 11.593103416031227
+    },
+    {
+      "rows": [
+        89862,
+        102309
+      ],
+      "solves": 0,
+      "mixed_groups": 0,
+      "tokens": 1060,
+      "bytes": 67840,
+      "max_bytes": 64,
+      "loss": null,
+      "grad_norm": null,
+      "rollout_seconds": 11.653721334179863
+    },
+    {
+      "rows": [
+        154227,
+        262715
+      ],
+      "solves": 0,
+      "mixed_groups": 0,
+      "tokens": 197,
+      "bytes": 12608,
+      "max_bytes": 64,
+      "loss": null,
+      "grad_norm": null,
+      "rollout_seconds": 2.4931883339304477
+    },
+    {
+      "rows": [
+        261780,
+        355373
+      ],
+      "solves": 0,
+      "mixed_groups": 0,
+      "tokens": 620,
+      "bytes": 39680,
+      "max_bytes": 64,
+      "loss": null,
+      "grad_norm": null,
+      "rollout_seconds": 6.959626374999061
+    },
+    {
+      "rows": [
+        184648,
+        159115
+      ],
+      "solves": 2,
+      "mixed_groups": 1,
+      "tokens": 209,
+      "bytes": 13376,
+      "max_bytes": 64,
+      "loss": -0.10136075909628252,
+      "grad_norm": 1.3549327850341797,
+      "rollout_seconds": 2.6136226658709347
+    },
+    {
+      "rows": [
+        460558,
+        263490
+      ],
+      "solves": 0,
+      "mixed_groups": 0,
+      "tokens": 653,
+      "bytes": 41792,
+      "max_bytes": 64,
+      "loss": null,
+      "grad_norm": null,
+      "rollout_seconds": 7.333745665848255
+    },
+    {
+      "rows": [
+        403465,
+        385009
+      ],
+      "solves": 0,
+      "mixed_groups": 0,
+      "tokens": 640,
+      "bytes": 40960,
+      "max_bytes": 64,
+      "loss": null,
+      "grad_norm": null,
+      "rollout_seconds": 7.252459958195686
+    },
+    {
+      "rows": [
+        131365,
+        216569
+      ],
+      "solves": 0,
+      "mixed_groups": 0,
+      "tokens": 218,
+      "bytes": 13952,
+      "max_bytes": 64,
+      "loss": null,
+      "grad_norm": null,
+      "rollout_seconds": 2.7957405420020223
+    },
+    {
+      "rows": [
+        251973,
+        15225
+      ],
+      "solves": 0,
+      "mixed_groups": 0,
+      "tokens": 1472,
+      "bytes": 94208,
+      "max_bytes": 64,
+      "loss": null,
+      "grad_norm": null,
+      "rollout_seconds": 16.490573291899636
+    },
+    {
+      "rows": [
+        148126,
+        229789
+      ],
+      "solves": 0,
+      "mixed_groups": 0,
+      "tokens": 202,
+      "bytes": 12928,
+      "max_bytes": 64,
+      "loss": null,
+      "grad_norm": null,
+      "rollout_seconds": 2.658797207986936
+    },
+    {
+      "rows": [
+        239679,
+        90003
+      ],
+      "solves": 2,
+      "mixed_groups": 1,
+      "tokens": 638,
+      "bytes": 40832,
+      "max_bytes": 64,
+      "loss": -0.04453736786558336,
+      "grad_norm": 0.4211912751197815,
+      "rollout_seconds": 7.416698459070176
+    },
+    {
+      "rows": [
+        89324,
+        481037
+      ],
+      "solves": 0,
+      "mixed_groups": 0,
+      "tokens": 221,
+      "bytes": 14144,
+      "max_bytes": 64,
+      "loss": null,
+      "grad_norm": null,
+      "rollout_seconds": 2.8319904999807477
+    },
+    {
+      "rows": [
+        184946,
+        213773
+      ],
+      "solves": 0,
+      "mixed_groups": 0,
+      "tokens": 197,
+      "bytes": 12608,
+      "max_bytes": 64,
+      "loss": null,
+      "grad_norm": null,
+      "rollout_seconds": 2.491137082921341
+    },
+    {
+      "rows": [
+        64138,
+        241658
+      ],
+      "solves": 0,
+      "mixed_groups": 0,
+      "tokens": 222,
+      "bytes": 14208,
+      "max_bytes": 64,
+      "loss": null,
+      "grad_norm": null,
+      "rollout_seconds": 2.7621547498274595
+    },
+    {
+      "rows": [
+        32264,
+        312248
+      ],
+      "solves": 0,
+      "mixed_groups": 0,
+      "tokens": 274,
+      "bytes": 17536,
+      "max_bytes": 64,
+      "loss": null,
+      "grad_norm": null,
+      "rollout_seconds": 3.2741310831625015
+    },
+    {
+      "rows": [
+        138816,
+        430781
+      ],
+      "solves": 0,
+      "mixed_groups": 0,
+      "tokens": 937,
+      "bytes": 59968,
+      "max_bytes": 64,
+      "loss": null,
+      "grad_norm": null,
+      "rollout_seconds": 10.941287875175476
+    },
+    {
+      "rows": [
+        59031,
+        115808
+      ],
+      "solves": 1,
+      "mixed_groups": 1,
+      "tokens": 198,
+      "bytes": 12672,
+      "max_bytes": 64,
+      "loss": -0.03437813604720915,
+      "grad_norm": 0.7210387587547302,
+      "rollout_seconds": 2.7318521249108016
+    },
+    {
+      "rows": [
+        392762,
+        253829
+      ],
+      "solves": 0,
+      "mixed_groups": 0,
+      "tokens": 227,
+      "bytes": 14528,
+      "max_bytes": 64,
+      "loss": null,
+      "grad_norm": null,
+      "rollout_seconds": 3.225045416969806
+    },
+    {
+      "rows": [
+        37312,
+        339292
+      ],
+      "solves": 0,
+      "mixed_groups": 0,
+      "tokens": 631,
+      "bytes": 40384,
+      "max_bytes": 64,
+      "loss": null,
+      "grad_norm": null,
+      "rollout_seconds": 8.168316666968167
+    },
+    {
+      "rows": [
+        190446,
+        148251
+      ],
+      "solves": 0,
+      "mixed_groups": 0,
+      "tokens": 199,
+      "bytes": 12736,
+      "max_bytes": 64,
+      "loss": null,
+      "grad_norm": null,
+      "rollout_seconds": 2.8687619159463793
+    },
+    {
+      "rows": [
+        216185,
+        55690
+      ],
+      "solves": 0,
+      "mixed_groups": 0,
+      "tokens": 1040,
+      "bytes": 66560,
+      "max_bytes": 64,
+      "loss": null,
+      "grad_norm": null,
+      "rollout_seconds": 13.80851437500678
+    },
+    {
+      "rows": [
+        105762,
+        323550
+      ],
+      "solves": 3,
+      "mixed_groups": 1,
+      "tokens": 185,
+      "bytes": 11840,
+      "max_bytes": 64,
+      "loss": 0.013324299374142208,
+      "grad_norm": 1.4931648969650269,
+      "rollout_seconds": 2.613616666989401
+    },
+    {
+      "rows": [
+        442897,
+        175165
+      ],
+      "solves": 0,
+      "mixed_groups": 0,
+      "tokens": 228,
+      "bytes": 14592,
+      "max_bytes": 64,
+      "loss": null,
+      "grad_norm": null,
+      "rollout_seconds": 3.178529000142589
+    },
+    {
+      "rows": [
+        467728,
+        386727
+      ],
+      "solves": 0,
+      "mixed_groups": 0,
+      "tokens": 664,
+      "bytes": 42496,
+      "max_bytes": 64,
+      "loss": null,
+      "grad_norm": null,
+      "rollout_seconds": 8.275667625013739
+    },
+    {
+      "rows": [
+        434709,
+        397500
+      ],
+      "solves": 0,
+      "mixed_groups": 0,
+      "tokens": 623,
+      "bytes": 39872,
+      "max_bytes": 64,
+      "loss": null,
+      "grad_norm": null,
+      "rollout_seconds": 7.638080375036225
+    },
+    {
+      "rows": [
+        470718,
+        181563
+      ],
+      "solves": 0,
+      "mixed_groups": 0,
+      "tokens": 226,
+      "bytes": 14464,
+      "max_bytes": 64,
+      "loss": null,
+      "grad_norm": null,
+      "rollout_seconds": 3.1253350421320647
+    },
+    {
+      "rows": [
+        252505,
+        119749
+      ],
+      "solves": 0,
+      "mixed_groups": 0,
+      "tokens": 643,
+      "bytes": 41152,
+      "max_bytes": 64,
+      "loss": null,
+      "grad_norm": null,
+      "rollout_seconds": 7.9236531250644475
+    },
+    {
+      "rows": [
+        70867,
+        486958
+      ],
+      "solves": 0,
+      "mixed_groups": 0,
+      "tokens": 632,
+      "bytes": 40448,
+      "max_bytes": 64,
+      "loss": null,
+      "grad_norm": null,
+      "rollout_seconds": 7.930732624838129
+    },
+    {
+      "rows": [
+        388216,
+        335664
+      ],
+      "solves": 0,
+      "mixed_groups": 0,
+      "tokens": 1073,
+      "bytes": 68672,
+      "max_bytes": 64,
+      "loss": null,
+      "grad_norm": null,
+      "rollout_seconds": 12.838356125168502
+    },
+    {
+      "rows": [
+        337169,
+        85654
+      ],
+      "solves": 0,
+      "mixed_groups": 0,
+      "tokens": 609,
+      "bytes": 38976,
+      "max_bytes": 64,
+      "loss": null,
+      "grad_norm": null,
+      "rollout_seconds": 7.485313375014812
+    },
+    {
+      "rows": [
+        416859,
+        316171
+      ],
+      "solves": 0,
+      "mixed_groups": 0,
+      "tokens": 199,
+      "bytes": 12736,
+      "max_bytes": 64,
+      "loss": null,
+      "grad_norm": null,
+      "rollout_seconds": 2.75691383308731
+    },
+    {
+      "rows": [
+        472285,
+        74097
+      ],
+      "solves": 0,
+      "mixed_groups": 0,
+      "tokens": 250,
+      "bytes": 16000,
+      "max_bytes": 64,
+      "loss": null,
+      "grad_norm": null,
+      "rollout_seconds": 3.276346124941483
+    },
+    {
+      "rows": [
+        58426,
+        461359
+      ],
+      "solves": 0,
+      "mixed_groups": 0,
+      "tokens": 228,
+      "bytes": 14592,
+      "max_bytes": 64,
+      "loss": null,
+      "grad_norm": null,
+      "rollout_seconds": 3.0651847498957068
+    },
+    {
+      "rows": [
+        171805,
+        65840
+      ],
+      "solves": 0,
+      "mixed_groups": 0,
+      "tokens": 200,
+      "bytes": 12800,
+      "max_bytes": 64,
+      "loss": null,
+      "grad_norm": null,
+      "rollout_seconds": 2.7686940419953316
+    },
+    {
+      "rows": [
+        32759,
+        218873
+      ],
+      "solves": 2,
+      "mixed_groups": 1,
+      "tokens": 176,
+      "bytes": 11264,
+      "max_bytes": 64,
+      "loss": -0.027340317314321346,
+      "grad_norm": 1.1427452564239502,
+      "rollout_seconds": 2.4315739169251174
+    },
+    {
+      "rows": [
+        298935,
+        405054
+      ],
+      "solves": 0,
+      "mixed_groups": 0,
+      "tokens": 221,
+      "bytes": 14144,
+      "max_bytes": 64,
+      "loss": null,
+      "grad_norm": null,
+      "rollout_seconds": 2.941509542055428
+    },
+    {
+      "rows": [
+        118030,
+        322849
+      ],
+      "solves": 0,
+      "mixed_groups": 0,
+      "tokens": 631,
+      "bytes": 40384,
+      "max_bytes": 64,
+      "loss": null,
+      "grad_norm": null,
+      "rollout_seconds": 7.487754500005394
+    },
+    {
+      "rows": [
+        212746,
+        434742
+      ],
+      "solves": 0,
+      "mixed_groups": 0,
+      "tokens": 1045,
+      "bytes": 66880,
+      "max_bytes": 64,
+      "loss": null,
+      "grad_norm": null,
+      "rollout_seconds": 11.732648332836106
+    },
+    {
+      "rows": [
+        478576,
+        378144
+      ],
+      "solves": 0,
+      "mixed_groups": 0,
+      "tokens": 214,
+      "bytes": 13696,
+      "max_bytes": 64,
+      "loss": null,
+      "grad_norm": null,
+      "rollout_seconds": 2.7480412090662867
+    },
+    {
+      "rows": [
+        137157,
+        168414
+      ],
+      "solves": 0,
+      "mixed_groups": 0,
+      "tokens": 232,
+      "bytes": 14848,
+      "max_bytes": 64,
+      "loss": null,
+      "grad_norm": null,
+      "rollout_seconds": 2.9431025409139693
+    },
+    {
+      "rows": [
+        436619,
+        438174
+      ],
+      "solves": 0,
+      "mixed_groups": 0,
+      "tokens": 216,
+      "bytes": 13824,
+      "max_bytes": 64,
+      "loss": null,
+      "grad_norm": null,
+      "rollout_seconds": 2.836731957970187
+    },
+    {
+      "rows": [
+        374388,
+        167116
+      ],
+      "solves": 0,
+      "mixed_groups": 0,
+      "tokens": 225,
+      "bytes": 14400,
+      "max_bytes": 64,
+      "loss": null,
+      "grad_norm": null,
+      "rollout_seconds": 2.872911750106141
+    },
+    {
+      "rows": [
+        241674,
+        190557
+      ],
+      "solves": 0,
+      "mixed_groups": 0,
+      "tokens": 217,
+      "bytes": 13888,
+      "max_bytes": 64,
+      "loss": null,
+      "grad_norm": null,
+      "rollout_seconds": 2.77286387514323
+    },
+    {
+      "rows": [
+        122651,
+        91165
+      ],
+      "solves": 0,
+      "mixed_groups": 0,
+      "tokens": 211,
+      "bytes": 13504,
+      "max_bytes": 64,
+      "loss": null,
+      "grad_norm": null,
+      "rollout_seconds": 2.79092308296822
+    },
+    {
+      "rows": [
+        227477,
+        282406
+      ],
+      "solves": 0,
+      "mixed_groups": 0,
+      "tokens": 252,
+      "bytes": 16128,
+      "max_bytes": 64,
+      "loss": null,
+      "grad_norm": null,
+      "rollout_seconds": 3.1462792919483036
+    },
+    {
+      "rows": [
+        105939,
+        100604
+      ],
+      "solves": 0,
+      "mixed_groups": 0,
+      "tokens": 287,
+      "bytes": 18368,
+      "max_bytes": 64,
+      "loss": null,
+      "grad_norm": null,
+      "rollout_seconds": 3.667993208160624
+    },
+    {
+      "rows": [
+        94443,
+        278979
+      ],
+      "solves": 0,
+      "mixed_groups": 0,
+      "tokens": 387,
+      "bytes": 24768,
+      "max_bytes": 64,
+      "loss": null,
+      "grad_norm": null,
+      "rollout_seconds": 4.671968082897365
+    },
+    {
+      "rows": [
+        44076,
+        212957
+      ],
+      "solves": 0,
+      "mixed_groups": 0,
+      "tokens": 661,
+      "bytes": 42304,
+      "max_bytes": 64,
+      "loss": null,
+      "grad_norm": null,
+      "rollout_seconds": 7.689239250030369
+    },
+    {
+      "rows": [
+        419529,
+        268861
+      ],
+      "solves": 0,
+      "mixed_groups": 0,
+      "tokens": 266,
+      "bytes": 17024,
+      "max_bytes": 64,
+      "loss": null,
+      "grad_norm": null,
+      "rollout_seconds": 3.3026506251189858
+    },
+    {
+      "rows": [
+        157919,
+        125139
+      ],
+      "solves": 0,
+      "mixed_groups": 0,
+      "tokens": 844,
+      "bytes": 54016,
+      "max_bytes": 64,
+      "loss": null,
+      "grad_norm": null,
+      "rollout_seconds": 9.529238790972158
+    },
+    {
+      "rows": [
+        110128,
+        60063
+      ],
+      "solves": 0,
+      "mixed_groups": 0,
+      "tokens": 454,
+      "bytes": 29056,
+      "max_bytes": 64,
+      "loss": null,
+      "grad_norm": null,
+      "rollout_seconds": 5.4504182080272585
+    },
+    {
+      "rows": [
+        330010,
+        21751
+      ],
+      "solves": 0,
+      "mixed_groups": 0,
+      "tokens": 1132,
+      "bytes": 72448,
+      "max_bytes": 64,
+      "loss": null,
+      "grad_norm": null,
+      "rollout_seconds": 12.885572500061244
+    },
+    {
+      "rows": [
+        193634,
+        131491
+      ],
+      "solves": 0,
+      "mixed_groups": 0,
+      "tokens": 753,
+      "bytes": 48192,
+      "max_bytes": 64,
+      "loss": null,
+      "grad_norm": null,
+      "rollout_seconds": 8.604964082827792
+    },
+    {
+      "rows": [
+        485459,
+        342683
+      ],
+      "solves": 3,
+      "mixed_groups": 1,
+      "tokens": 744,
+      "bytes": 47616,
+      "max_bytes": 64,
+      "loss": -0.06067304201023553,
+      "grad_norm": 0.843193769454956,
+      "rollout_seconds": 8.484230750007555
+    },
+    {
+      "rows": [
+        95073,
+        179401
+      ],
+      "solves": 0,
+      "mixed_groups": 0,
+      "tokens": 874,
+      "bytes": 55936,
+      "max_bytes": 64,
+      "loss": null,
+      "grad_norm": null,
+      "rollout_seconds": 9.910141333006322
+    },
+    {
+      "rows": [
+        79410,
+        411053
+      ],
+      "solves": 0,
+      "mixed_groups": 0,
+      "tokens": 886,
+      "bytes": 56704,
+      "max_bytes": 64,
+      "loss": null,
+      "grad_norm": null,
+      "rollout_seconds": 10.147404707968235
+    },
+    {
+      "rows": [
+        70806,
+        326364
+      ],
+      "solves": 0,
+      "mixed_groups": 0,
+      "tokens": 769,
+      "bytes": 49216,
+      "max_bytes": 64,
+      "loss": null,
+      "grad_norm": null,
+      "rollout_seconds": 8.859625333920121
+    },
+    {
+      "rows": [
+        47306,
+        256922
+      ],
+      "solves": 0,
+      "mixed_groups": 0,
+      "tokens": 423,
+      "bytes": 27072,
+      "max_bytes": 64,
+      "loss": null,
+      "grad_norm": null,
+      "rollout_seconds": 5.0110278751235455
+    },
+    {
+      "rows": [
+        160309,
+        286314
+      ],
+      "solves": 0,
+      "mixed_groups": 0,
+      "tokens": 934,
+      "bytes": 59776,
+      "max_bytes": 64,
+      "loss": null,
+      "grad_norm": null,
+      "rollout_seconds": 10.599848750047386
+    },
+    {
+      "rows": [
+        70445,
+        329302
+      ],
+      "solves": 0,
+      "mixed_groups": 0,
+      "tokens": 827,
+      "bytes": 52928,
+      "max_bytes": 64,
+      "loss": null,
+      "grad_norm": null,
+      "rollout_seconds": 9.46857887506485
+    },
+    {
+      "rows": [
+        28946,
+        102438
+      ],
+      "solves": 1,
+      "mixed_groups": 1,
+      "tokens": 772,
+      "bytes": 49408,
+      "max_bytes": 64,
+      "loss": -0.008517014547950863,
+      "grad_norm": 0.2542412579059601,
+      "rollout_seconds": 9.205951750045642
+    },
+    {
+      "rows": [
+        290448,
+        395768
+      ],
+      "solves": 0,
+      "mixed_groups": 0,
+      "tokens": 818,
+      "bytes": 52352,
+      "max_bytes": 64,
+      "loss": null,
+      "grad_norm": null,
+      "rollout_seconds": 9.883331290911883
+    },
+    {
+      "rows": [
+        415062,
+        458802
+      ],
+      "solves": 3,
+      "mixed_groups": 1,
+      "tokens": 822,
+      "bytes": 52608,
+      "max_bytes": 64,
+      "loss": 0.034113621769740345,
+      "grad_norm": 0.8699662685394287,
+      "rollout_seconds": 9.495096333092079
+    },
+    {
+      "rows": [
+        439715,
+        51721
+      ],
+      "solves": 0,
+      "mixed_groups": 0,
+      "tokens": 866,
+      "bytes": 55424,
+      "max_bytes": 64,
+      "loss": null,
+      "grad_norm": null,
+      "rollout_seconds": 10.143028583144769
+    },
+    {
+      "rows": [
+        347698,
+        464721
+      ],
+      "solves": 0,
+      "mixed_groups": 0,
+      "tokens": 1074,
+      "bytes": 68736,
+      "max_bytes": 64,
+      "loss": null,
+      "grad_norm": null,
+      "rollout_seconds": 12.326880750013515
+    },
+    {
+      "rows": [
+        295768,
+        89882
+      ],
+      "solves": 0,
+      "mixed_groups": 0,
+      "tokens": 1222,
+      "bytes": 78208,
+      "max_bytes": 64,
+      "loss": null,
+      "grad_norm": null,
+      "rollout_seconds": 14.142025124980137
+    },
+    {
+      "rows": [
+        353203,
+        122156
+      ],
+      "solves": 0,
+      "mixed_groups": 0,
+      "tokens": 1012,
+      "bytes": 64768,
+      "max_bytes": 64,
+      "loss": null,
+      "grad_norm": null,
+      "rollout_seconds": 11.712562625063583
+    },
+    {
+      "rows": [
+        47471,
+        246552
+      ],
+      "solves": 0,
+      "mixed_groups": 0,
+      "tokens": 800,
+      "bytes": 51200,
+      "max_bytes": 64,
+      "loss": null,
+      "grad_norm": null,
+      "rollout_seconds": 9.437908750027418
+    },
+    {
+      "rows": [
+        231427,
+        82555
+      ],
+      "solves": 0,
+      "mixed_groups": 0,
+      "tokens": 1548,
+      "bytes": 99072,
+      "max_bytes": 64,
+      "loss": null,
+      "grad_norm": null,
+      "rollout_seconds": 17.956760792061687
+    },
+    {
+      "rows": [
+        149556,
+        106790
+      ],
+      "solves": 0,
+      "mixed_groups": 0,
+      "tokens": 1037,
+      "bytes": 66368,
+      "max_bytes": 64,
+      "loss": null,
+      "grad_norm": null,
+      "rollout_seconds": 12.15059299999848
+    },
+    {
+      "rows": [
+        78681,
+        57245
+      ],
+      "solves": 0,
+      "mixed_groups": 0,
+      "tokens": 1021,
+      "bytes": 65344,
+      "max_bytes": 64,
+      "loss": null,
+      "grad_norm": null,
+      "rollout_seconds": 12.652972790878266
+    },
+    {
+      "rows": [
+        426960,
+        104313
+      ],
+      "solves": 0,
+      "mixed_groups": 0,
+      "tokens": 1615,
+      "bytes": 103360,
+      "max_bytes": 64,
+      "loss": null,
+      "grad_norm": null,
+      "rollout_seconds": 19.453396833036095
+    },
+    {
+      "rows": [
+        90167,
+        213489
+      ],
+      "solves": 0,
+      "mixed_groups": 0,
+      "tokens": 646,
+      "bytes": 41344,
+      "max_bytes": 64,
+      "loss": null,
+      "grad_norm": null,
+      "rollout_seconds": 8.108572416938841
+    },
+    {
+      "rows": [
+        313505,
+        487825
+      ],
+      "solves": 0,
+      "mixed_groups": 0,
+      "tokens": 1365,
+      "bytes": 87360,
+      "max_bytes": 64,
+      "loss": null,
+      "grad_norm": null,
+      "rollout_seconds": 16.427187333116308
+    },
+    {
+      "rows": [
+        386523,
+        216247
+      ],
+      "solves": 0,
+      "mixed_groups": 0,
+      "tokens": 1266,
+      "bytes": 81024,
+      "max_bytes": 64,
+      "loss": null,
+      "grad_norm": null,
+      "rollout_seconds": 15.378726624883711
+    },
+    {
+      "rows": [
+        152794,
+        154203
+      ],
+      "solves": 0,
+      "mixed_groups": 0,
+      "tokens": 1224,
+      "bytes": 78336,
+      "max_bytes": 64,
+      "loss": null,
+      "grad_norm": null,
+      "rollout_seconds": 15.074193249922246
+    },
+    {
+      "rows": [
+        274551,
+        46219
+      ],
+      "solves": 0,
+      "mixed_groups": 0,
+      "tokens": 470,
+      "bytes": 30080,
+      "max_bytes": 64,
+      "loss": null,
+      "grad_norm": null,
+      "rollout_seconds": 6.0027838330715895
+    },
+    {
+      "rows": [
+        429452,
+        425356
+      ],
+      "solves": 0,
+      "mixed_groups": 0,
+      "tokens": 711,
+      "bytes": 45504,
+      "max_bytes": 64,
+      "loss": null,
+      "grad_norm": null,
+      "rollout_seconds": 8.806575041962788
+    },
+    {
+      "rows": [
+        389710,
+        298843
+      ],
+      "solves": 0,
+      "mixed_groups": 0,
+      "tokens": 725,
+      "bytes": 46400,
+      "max_bytes": 64,
+      "loss": null,
+      "grad_norm": null,
+      "rollout_seconds": 8.919867542106658
+    },
+    {
+      "rows": [
+        335115,
+        397908
+      ],
+      "solves": 0,
+      "mixed_groups": 0,
+      "tokens": 903,
+      "bytes": 57792,
+      "max_bytes": 64,
+      "loss": null,
+      "grad_norm": null,
+      "rollout_seconds": 11.11705533391796
+    },
+    {
+      "rows": [
+        184746,
+        273089
+      ],
+      "solves": 0,
+      "mixed_groups": 0,
+      "tokens": 1972,
+      "bytes": 126208,
+      "max_bytes": 64,
+      "loss": null,
+      "grad_norm": null,
+      "rollout_seconds": 23.580000541871414
+    },
+    {
+      "rows": [
+        235123,
+        136855
+      ],
+      "solves": 0,
+      "mixed_groups": 0,
+      "tokens": 1313,
+      "bytes": 84032,
+      "max_bytes": 64,
+      "loss": null,
+      "grad_norm": null,
+      "rollout_seconds": 15.644918874837458
+    },
+    {
+      "rows": [
+        203417,
+        222818
+      ],
+      "solves": 0,
+      "mixed_groups": 0,
+      "tokens": 2161,
+      "bytes": 138304,
+      "max_bytes": 64,
+      "loss": null,
+      "grad_norm": null,
+      "rollout_seconds": 25.597144833067432
+    },
+    {
+      "rows": [
+        139369,
+        111946
+      ],
+      "solves": 2,
+      "mixed_groups": 1,
+      "tokens": 2600,
+      "bytes": 166400,
+      "max_bytes": 64,
+      "loss": -0.004331103838407077,
+      "grad_norm": 0.21231137216091156,
+      "rollout_seconds": 31.69353508320637
+    },
+    {
+      "rows": [
+        422620,
+        43032
+      ],
+      "solves": 0,
+      "mixed_groups": 0,
+      "tokens": 1281,
+      "bytes": 81984,
+      "max_bytes": 64,
+      "loss": null,
+      "grad_norm": null,
+      "rollout_seconds": 16.672483667032793
+    },
+    {
+      "rows": [
+        476293,
+        455583
+      ],
+      "solves": 0,
+      "mixed_groups": 0,
+      "tokens": 1523,
+      "bytes": 97472,
+      "max_bytes": 64,
+      "loss": null,
+      "grad_norm": null,
+      "rollout_seconds": 17.771309624891728
+    },
+    {
+      "rows": [
+        68456,
+        53465
+      ],
+      "solves": 0,
+      "mixed_groups": 0,
+      "tokens": 622,
+      "bytes": 39808,
+      "max_bytes": 64,
+      "loss": null,
+      "grad_norm": null,
+      "rollout_seconds": 7.3749573330860585
+    },
+    {
+      "rows": [
+        286696,
+        177192
+      ],
+      "solves": 0,
+      "mixed_groups": 0,
+      "tokens": 2309,
+      "bytes": 147776,
+      "max_bytes": 64,
+      "loss": null,
+      "grad_norm": null,
+      "rollout_seconds": 26.299327292013913
+    },
+    {
+      "rows": [
+        483294,
+        227822
+      ],
+      "solves": 0,
+      "mixed_groups": 0,
+      "tokens": 857,
+      "bytes": 54848,
+      "max_bytes": 64,
+      "loss": null,
+      "grad_norm": null,
+      "rollout_seconds": 10.034288499969989
+    },
+    {
+      "rows": [
+        486446,
+        191808
+      ],
+      "solves": 0,
+      "mixed_groups": 0,
+      "tokens": 1850,
+      "bytes": 118400,
+      "max_bytes": 64,
+      "loss": null,
+      "grad_norm": null,
+      "rollout_seconds": 21.148123165825382
+    },
+    {
+      "rows": [
+        252314,
+        465383
+      ],
+      "solves": 0,
+      "mixed_groups": 0,
+      "tokens": 2488,
+      "bytes": 159232,
+      "max_bytes": 64,
+      "loss": null,
+      "grad_norm": null,
+      "rollout_seconds": 28.48205866687931
+    },
+    {
+      "rows": [
+        77383,
+        319312
+      ],
+      "solves": 0,
+      "mixed_groups": 0,
+      "tokens": 1616,
+      "bytes": 103424,
+      "max_bytes": 64,
+      "loss": null,
+      "grad_norm": null,
+      "rollout_seconds": 18.652381166117266
+    },
+    {
+      "rows": [
+        461540,
+        50142
+      ],
+      "solves": 0,
+      "mixed_groups": 0,
+      "tokens": 1174,
+      "bytes": 75136,
+      "max_bytes": 64,
+      "loss": null,
+      "grad_norm": null,
+      "rollout_seconds": 13.690251625142992
+    },
+    {
+      "rows": [
+        147696,
+        487391
+      ],
+      "solves": 0,
+      "mixed_groups": 0,
+      "tokens": 2960,
+      "bytes": 189440,
+      "max_bytes": 64,
+      "loss": null,
+      "grad_norm": null,
+      "rollout_seconds": 33.76381875015795
+    },
+    {
+      "rows": [
+        357573,
+        430751
+      ],
+      "solves": 0,
+      "mixed_groups": 0,
+      "tokens": 4032,
+      "bytes": 258048,
+      "max_bytes": 64,
+      "loss": null,
+      "grad_norm": null,
+      "rollout_seconds": 45.82758958404884
+    },
+    {
+      "rows": [
+        19011,
+        431294
+      ],
+      "solves": 0,
+      "mixed_groups": 0,
+      "tokens": 3534,
+      "bytes": 226176,
+      "max_bytes": 64,
+      "loss": null,
+      "grad_norm": null,
+      "rollout_seconds": 41.36636708397418
+    },
+    {
+      "rows": [
+        37195,
+        227865
+      ],
+      "solves": 0,
+      "mixed_groups": 0,
+      "tokens": 4958,
+      "bytes": 317312,
+      "max_bytes": 64,
+      "loss": null,
+      "grad_norm": null,
+      "rollout_seconds": 57.92941670794971
+    },
+    {
+      "rows": [
+        342207,
+        63323
+      ],
+      "solves": 0,
+      "mixed_groups": 0,
+      "tokens": 3669,
+      "bytes": 234816,
+      "max_bytes": 64,
+      "loss": null,
+      "grad_norm": null,
+      "rollout_seconds": 43.023782749893144
+    },
+    {
+      "rows": [
+        470596,
+        29122
+      ],
+      "solves": 0,
+      "mixed_groups": 0,
+      "tokens": 3652,
+      "bytes": 233728,
+      "max_bytes": 64,
+      "loss": null,
+      "grad_norm": null,
+      "rollout_seconds": 43.079509916948155
+    },
+    {
+      "rows": [
+        172033,
+        372266
+      ],
+      "solves": 0,
+      "mixed_groups": 0,
+      "tokens": 2847,
+      "bytes": 182208,
+      "max_bytes": 64,
+      "loss": null,
+      "grad_norm": null,
+      "rollout_seconds": 33.68898179195821
+    },
+    {
+      "rows": [
+        111946,
+        377527
+      ],
+      "solves": 0,
+      "mixed_groups": 0,
+      "tokens": 3338,
+      "bytes": 213632,
+      "max_bytes": 64,
+      "loss": null,
+      "grad_norm": null,
+      "rollout_seconds": 39.32959970808588
+    },
+    {
+      "rows": [
+        43085,
+        18408
+      ],
+      "solves": 0,
+      "mixed_groups": 0,
+      "tokens": 3524,
+      "bytes": 225536,
+      "max_bytes": 64,
+      "loss": null,
+      "grad_norm": null,
+      "rollout_seconds": 41.98360695806332
+    },
+    {
+      "rows": [
+        335468,
+        30856
+      ],
+      "solves": 0,
+      "mixed_groups": 0,
+      "tokens": 3788,
+      "bytes": 242432,
+      "max_bytes": 64,
+      "loss": null,
+      "grad_norm": null,
+      "rollout_seconds": 45.10618337499909
+    },
+    {
+      "rows": [
+        381634,
+        330310
+      ],
+      "solves": 0,
+      "mixed_groups": 0,
+      "tokens": 4931,
+      "bytes": 315584,
+      "max_bytes": 64,
+      "loss": null,
+      "grad_norm": null,
+      "rollout_seconds": 58.0689029591158
+    },
+    {
+      "rows": [
+        344229,
+        357213
+      ],
+      "solves": 0,
+      "mixed_groups": 0,
+      "tokens": 2706,
+      "bytes": 173184,
+      "max_bytes": 64,
+      "loss": null,
+      "grad_norm": null,
+      "rollout_seconds": 32.26061495789327
+    },
+    {
+      "rows": [
+        91005,
+        329220
+      ],
+      "solves": 0,
+      "mixed_groups": 0,
+      "tokens": 3902,
+      "bytes": 249728,
+      "max_bytes": 64,
+      "loss": null,
+      "grad_norm": null,
+      "rollout_seconds": 46.913972083013505
+    },
+    {
+      "rows": [
+        406861,
+        291950
+      ],
+      "solves": 0,
+      "mixed_groups": 0,
+      "tokens": 4229,
+      "bytes": 270656,
+      "max_bytes": 64,
+      "loss": null,
+      "grad_norm": null,
+      "rollout_seconds": 52.50790458288975
+    },
+    {
+      "rows": [
+        97785,
+        255975
+      ],
+      "solves": 0,
+      "mixed_groups": 0,
+      "tokens": 3783,
+      "bytes": 242112,
+      "max_bytes": 64,
+      "loss": null,
+      "grad_norm": null,
+      "rollout_seconds": 45.193208541953936
+    },
+    {
+      "rows": [
+        102066,
+        143900
+      ],
+      "solves": 0,
+      "mixed_groups": 0,
+      "tokens": 3903,
+      "bytes": 249792,
+      "max_bytes": 64,
+      "loss": null,
+      "grad_norm": null,
+      "rollout_seconds": 46.26867099991068
+    },
+    {
+      "rows": [
+        184017,
+        289415
+      ],
+      "solves": 0,
+      "mixed_groups": 0,
+      "tokens": 3753,
+      "bytes": 240192,
+      "max_bytes": 64,
+      "loss": null,
+      "grad_norm": null,
+      "rollout_seconds": 45.59026341699064
+    },
+    {
+      "rows": [
+        368591,
+        472459
+      ],
+      "solves": 0,
+      "mixed_groups": 0,
+      "tokens": 4450,
+      "bytes": 284800,
+      "max_bytes": 64,
+      "loss": null,
+      "grad_norm": null,
+      "rollout_seconds": 53.81149624986574
+    },
+    {
+      "rows": [
+        118094,
+        330768
+      ],
+      "solves": 0,
+      "mixed_groups": 0,
+      "tokens": 3748,
+      "bytes": 239872,
+      "max_bytes": 64,
+      "loss": null,
+      "grad_norm": null,
+      "rollout_seconds": 44.969079749891534
+    },
+    {
+      "rows": [
+        173273,
+        309719
+      ],
+      "solves": 0,
+      "mixed_groups": 0,
+      "tokens": 3656,
+      "bytes": 233984,
+      "max_bytes": 64,
+      "loss": null,
+      "grad_norm": null,
+      "rollout_seconds": 43.949271167162806
+    },
+    {
+      "rows": [
+        248290,
+        360229
+      ],
+      "solves": 0,
+      "mixed_groups": 0,
+      "tokens": 5763,
+      "bytes": 368832,
+      "max_bytes": 64,
+      "loss": null,
+      "grad_norm": null,
+      "rollout_seconds": 69.55819945805706
+    },
+    {
+      "rows": [
+        188114,
+        426261
+      ],
+      "solves": 0,
+      "mixed_groups": 0,
+      "tokens": 4017,
+      "bytes": 257088,
+      "max_bytes": 64,
+      "loss": null,
+      "grad_norm": null,
+      "rollout_seconds": 48.468374707968906
+    },
+    {
+      "rows": [
+        169955,
+        200755
+      ],
+      "solves": 0,
+      "mixed_groups": 0,
+      "tokens": 1823,
+      "bytes": 116672,
+      "max_bytes": 64,
+      "loss": null,
+      "grad_norm": null,
+      "rollout_seconds": 22.54592958302237
+    },
+    {
+      "rows": [
+        186577,
+        297955
+      ],
+      "solves": 0,
+      "mixed_groups": 0,
+      "tokens": 5211,
+      "bytes": 333504,
+      "max_bytes": 64,
+      "loss": null,
+      "grad_norm": null,
+      "rollout_seconds": 63.16495650005527
+    },
+    {
+      "rows": [
+        407110,
+        219706
+      ],
+      "solves": 0,
+      "mixed_groups": 0,
+      "tokens": 4987,
+      "bytes": 319168,
+      "max_bytes": 64,
+      "loss": null,
+      "grad_norm": null,
+      "rollout_seconds": 60.71058183396235
+    },
+    {
+      "rows": [
+        434732,
+        203202
+      ],
+      "solves": 0,
+      "mixed_groups": 0,
+      "tokens": 6094,
+      "bytes": 390016,
+      "max_bytes": 64,
+      "loss": null,
+      "grad_norm": null,
+      "rollout_seconds": 74.51080495794304
+    },
+    {
+      "rows": [
+        315884,
+        41755
+      ],
+      "solves": 0,
+      "mixed_groups": 0,
+      "tokens": 4987,
+      "bytes": 319168,
+      "max_bytes": 64,
+      "loss": null,
+      "grad_norm": null,
+      "rollout_seconds": 61.07822116697207
+    },
+    {
+      "rows": [
+        414860,
+        490100
+      ],
+      "solves": 0,
+      "mixed_groups": 0,
+      "tokens": 5276,
+      "bytes": 337664,
+      "max_bytes": 64,
+      "loss": null,
+      "grad_norm": null,
+      "rollout_seconds": 66.97200224990956
+    },
+    {
+      "rows": [
+        267077,
+        281576
+      ],
+      "solves": 0,
+      "mixed_groups": 0,
+      "tokens": 6383,
+      "bytes": 408512,
+      "max_bytes": 64,
+      "loss": null,
+      "grad_norm": null,
+      "rollout_seconds": 78.86624945793301
+    },
+    {
+      "rows": [
+        201292,
+        342423
+      ],
+      "solves": 0,
+      "mixed_groups": 0,
+      "tokens": 4571,
+      "bytes": 292544,
+      "max_bytes": 64,
+      "loss": null,
+      "grad_norm": null,
+      "rollout_seconds": 56.65933533408679
+    },
+    {
+      "rows": [
+        417628,
+        285965
+      ],
+      "solves": 0,
+      "mixed_groups": 0,
+      "tokens": 2868,
+      "bytes": 183552,
+      "max_bytes": 64,
+      "loss": null,
+      "grad_norm": null,
+      "rollout_seconds": 39.13629745901562
+    },
+    {
+      "rows": [
+        120809,
+        278267
+      ],
+      "solves": 0,
+      "mixed_groups": 0,
+      "tokens": 5780,
+      "bytes": 369920,
+      "max_bytes": 64,
+      "loss": null,
+      "grad_norm": null,
+      "rollout_seconds": 73.11769749992527
+    }
+  ],
+  "evaluations": [
+    {
+      "round": 0,
+      "solves": 0,
+      "total": 128
+    },
+    {
+      "round": 25,
+      "solves": 1,
+      "total": 128
+    },
+    {
+      "round": 50,
+      "solves": 2,
+      "total": 128
+    },
+    {
+      "round": 75,
+      "solves": 0,
+      "total": 128
+    },
+    {
+      "round": 100,
+      "solves": 0,
+      "total": 128
+    },
+    {
+      "round": 125,
+      "solves": 0,
+      "total": 128
+    }
+  ],
+  "previous_seconds": 4064.6978737909812,
+  "warm_rows": [
+    2237,
+    9389,
+    15678,
+    23677,
+    24803,
+    24870,
+    30630,
+    31813,
+    36369,
+    41515,
+    49125,
+    49557,
+    49587,
+    49636,
+    51817,
+    53128,
+    57921,
+    59002,
+    67846,
+    68332,
+    69100,
+    82683,
+    83396,
+    90669,
+    97923,
+    99672,
+    102190,
+    102411,
+    103307,
+    115038,
+    117201,
+    119224,
+    122597,
+    124981,
+    125751,
+    128343,
+    133805,
+    136057,
+    141271,
+    146236,
+    147984,
+    148890,
+    156995,
+    169018,
+    170097,
+    178641,
+    180333,
+    187004,
+    188149,
+    190181,
+    193925,
+    201901,
+    203553,
+    207588,
+    212244,
+    213950,
+    215202,
+    215514,
+    217287,
+    219200,
+    226702,
+    231370,
+    237572,
+    238875,
+    241634,
+    249123,
+    261646,
+    262476,
+    264985,
+    265449,
+    269612,
+    271911,
+    278871,
+    285286,
+    288066,
+    290835,
+    292999,
+    299920,
+    303991,
+    305690,
+    310955,
+    312010,
+    317012,
+    326569,
+    327722,
+    328178,
+    331728,
+    333868,
+    338106,
+    357008,
+    371129,
+    372501,
+    376445,
+    376474,
+    376730,
+    385168,
+    385851,
+    386793,
+    389352,
+    390776,
+    398073,
+    399717,
+    404224,
+    405312,
+    422797,
+    423344,
+    430090,
+    431327,
+    435535,
+    442221,
+    442459,
+    447064,
+    448551,
+    454557,
+    456363,
+    457497,
+    458618,
+    459677,
+    461054,
+    464607,
+    467763,
+    467779,
+    469654,
+    480541,
+    481092,
+    482417,
+    484945,
+    486474
+  ]
+}
