@@ -12,7 +12,7 @@ Qwen3-0.6B on Countdown with a 4-bit generator, BF16 trainer, an eight-round rol
 
 A sustained drop means two successive post-training checks at or below 48/96. Local time excludes evaluation and network transfer. Bytes cover vocabulary packets and are averaged over all generated tokens. Adaptive sends 70% fewer packet bytes than the blog sampler. Skipping groups with identical rewards reduced packet bytes by another 73% and gave identical updates and held-out scores across all five seeds. Only adaptive was tested with skipping. The experiment shows bandwidth savings and similar training outcomes on this setup. It gives no clear training stability or speed improvement. Peak memory was not measured.
 
-[Per-seed results, protocols, and logs](grpo_sfc/long_stability) · [Fixed-prefix estimator results](grpo_sfc/adaptive_stability_replay.json) · [Earlier results and archived logs](archive/completed-runs.zip)
+[Per-seed results, protocols, and logs](grpo_sfc/long_stability) · [Earlier results and archived logs](archive/completed-runs.zip)
 
 ## Run a configuration
 
@@ -28,4 +28,4 @@ Use the downloaded model and Countdown data from the project root.
 
 Use `sfc-head` for the blog sampler, `sfc-top128` for Top-128, or `sfc-iid128` for MC-128. Add `--skip-zero-groups` to `sfc-top-adaptive` for adaptive with skipped packets. Use seeds 0 through 4 and a different output path for each run.
 
-Run `.venv/bin/python sfc/status.py` to summarize all 25 long runs. Run `.venv/bin/python sfc/stability_replay.py` to replay the fixed-prefix comparison.
+Run `.venv/bin/python sfc/status.py` to summarize all 25 long runs.

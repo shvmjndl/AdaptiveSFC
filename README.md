@@ -187,13 +187,3 @@ for suffix, label in methods.items():
           f"{packet_bytes / tokens:,.2f} | {seconds:,.0f} s |")
 PY
 ```
-
-### 5. Reproduce the fixed-prefix test
-
-- This test holds the generator and trainer fixed. It uses the starting adapter for the 4-bit generator and the included round-64, seed-0 SFC hf blog checkpoint for the BF16 trainer.
-- It checks **384 token positions**, samples the SFC hf blog tail **64 times per position**, and compares the estimated score center against the full vocabulary. The saved report contains mean error, 95th-percentile error, maximum observed error, draw variance, and packet bytes. [Saved fixed-prefix results](sfc/grpo_sfc/adaptive_stability_replay.json)
-
-```sh
-mkdir -p sfc/reproduction
-python sfc/stability_replay.py --output sfc/reproduction/fixed-prefix.json
-```
