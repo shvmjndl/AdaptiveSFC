@@ -21,7 +21,7 @@ def decode_blog(packet):
     return ids, np.r_[masses, np.full(tail, max(0.0, 1 - total) / tail)]
 
 
-def shadow_packet(logp, token, rng, method):
+def shadow_packet(logp, token, rng, method, *, include_action_logp=False):
     if method == "sfc-iid128":
         cdf = np.exp(logp.astype(np.float64)).cumsum()
         points = rng.random(128) * cdf[-1]
@@ -53,7 +53,12 @@ def shadow_packet(logp, token, rng, method):
                 for i in range(1, 1 + 3 * n, 3)
             ]
             weights = np.frombuffer(payload, "<f4", offset=1 + 3 * n)
-            return (np.r_[token, ids], None, weights), len(payload)
+            action_logp = None
+            if include_action_logp:
+                action_logp = np.float32(logp[token])
+            return (np.r_[token, ids], action_logp, weights), len(payload) + (
+                action_logp.nbytes if action_logp is not None else 0
+            )
         head = top_ids(q, 128)
         return (np.r_[token, head], None, q[head].astype(np.float32)), 8 * len(head)
     if method != "sfc-head":

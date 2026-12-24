@@ -28,29 +28,29 @@ During training, an arithmetic checker gives **1** for a valid solution and **0*
 
 - **Model.** Every sampler started from the same Qwen3-0.6B checkpoint. We updated only small LoRA adapters in the last four layers.
 - **Generator and trainer.** A 4-bit copy generated answers using adapter weights up to eight rounds old. A BF16 trainer used the current weights. This simulates a delayed generator on one Mac.
-- **Each round.** The generator wrote eight answers per puzzle for three puzzles, with up to 32 tokens per answer. Rewards were compared within each group of eight answers. Only groups with both correct and incorrect answers contributed to the update. The trainer made two passes over the round’s answers using SFC and Adam at a learning rate of `2e-5`.
+- **Each round.** The generator wrote eight answers per puzzle for three puzzles, with up to 32 tokens per answer. Rewards were compared within each group of eight answers. Only groups with both correct and incorrect answers contributed to the update. The trainer made two passes over the round’s answers using SFC and Adam at a learning rate of `5e-6`.
 - **Evaluation.** Each sampler ran for 64 rounds on the same five seeds. We tested the trainer before training and every eight rounds, with two attempts per held-out puzzle for **96 attempts per check**.
 
 ## Results
 
 All five configurations started at 58 correct answers out of 96.
 
-| Sampler | Final solves / 96 | Mean solves across checks | Seeds with sustained drops | Bytes per token | Local training time ↓ |
-|---|---:|---:|---:|---: | ---: |
-| SFC hf blog head + sampled tail | 46.2 | 46.0 | 4/5 | 61 | 1,120 s |
-| Top-128 + modeled tail | 48.8 | 47.2 | 4/5 | 1,024 | 1,171 s |
-| MC-128 | 48.6 | 46.2 | 4/5 | 512 | 1,081 s |
-| Adaptive 2/4/8 (OUR) | 48.2 | 46.4 | 4/5 | 18.33 | 1,178 s |
-| Adaptive 2/4/8 + skip (OUR) | 48.2 | 46.4 | 4/5 | 4.90 | 1,277 s |
+| Sampler | Final solves / 96 | Mean across checks | Sustained drops | Bytes/token | Local training time ↓ |
+|---|---:|---:|---:|---:|---:|
+| SFC hf blog head + sampled tail | 49.4 | 51.1 | 1/5 | 61.00 | 1,358 s |
+| Top-128 + modeled tail | 50.0 | 51.4 | 0/5 | 1,024.00 | 1,471 s |
+| MC-128 | 49.6 | 51.1 | 2/5 | 512.00 | 1,319 s |
+| Adaptive 2/4/8 (OUR) | 49.4 | 51.0 | 0/5 | 19.12 | 1,263 s |
+| Adaptive 2/4/8 + skip (OUR) | 49.4 | 51.0 | 0/5 | 7.27 | 1,583 s |
 
-A sustained drop means two consecutive post-training checks at 48/96 or below. Bytes per token count only the vocabulary packets, averaged over all generated tokens. Local training time totals all five seeds and excludes evaluation.
+A sustained drop means two consecutive post-training checks at 48/96 or below. Bytes per token count only the vocabulary packets, averaged over all generated tokens. Local training time totals all five seeds and excludes evaluation. The configurations ran in sequence, so timing reflects local conditions during each run.
 
 ## Conclusion
 
-- **Similar training results.** Adaptive 2/4/8 (OUR) averaged **48.2/96** at the final check, within **0.6 solves** of Top-128, the strongest reference we tested.
-- **Same stability on our measure.** Adaptive 2/4/8 (OUR) and Top-128 both had sustained drops on **4 of 5 seeds**.
-- **Far fewer bytes.** Adaptive 2/4/8 (OUR) sent **18.33 bytes per token**, about **98% fewer** than Top-128 and **70% fewer** than the SFC hf blog sampler. Local training time was within **1%** of Top-128 on this benchmark.
-- **Skipping saves more bytes.** Adaptive 2/4/8 + skip (OUR) sent **4.90 bytes per token** with identical updates and scores, and took about **8% longer** than Adaptive 2/4/8 (OUR) locally.
+- Adaptive 2/4/8 (OUR) averaged **49.4/96**, within **0.6 solves** of Top-128. Both had **zero sustained drops across five seeds**. The SFC hf blog sampler had one, and MC-128 had two.
+- Adaptive 2/4/8 (OUR) sent **19.12 bytes per token**, about **98% fewer** than Top-128 and **69% fewer** than the SFC hf blog sampler. It took about **14% less local training time** than Top-128 in this sweep.
+- Adaptive 2/4/8 + skip (OUR) matched the regular Adaptive scores at every check and sent **7.27 bytes per token**, a further **62% reduction**. It took about **25% longer** than regular Adaptive locally.
+- All runs finished below their starting score of **58/96**.
 
 ## Reproduce the comparison
 
@@ -102,24 +102,24 @@ PY
 
 ### 3. Run all five configurations
 
-- All runs start from the [included GRPO adapter](sfc/countdown_grpo.safetensors) with a fresh Adam optimizer. LoRA uses rank 8 and scale 8 on the query and value projections of the last four layers. Generator linear layers use 4-bit quantization with groups of 64. Sampling temperature is 0.8.
-- The commands run **25 jobs**. The original training rounds took about **97 minutes** in total, plus evaluation time. Each job saves a JSON result, a text log, and a checkpoint under `sfc/reproduction/`. Shell output goes to the log so it can be read while the job runs.
-- The original sweep alternated the order of the SFC hf blog and Adaptive 2/4/8 (OUR) runs across seeds. It then ran Top-128, MC-128, and Adaptive 2/4/8 + skip (OUR) in separate sweeps. The commands below follow that order. Local timings depend on hardware and system load.
+- All runs start from the [included GRPO adapter](sfc/countdown_grpo.safetensors) with a fresh Adam optimizer. LoRA uses rank 8 and scale 8 on the query and value projections of the last four layers. Generator linear layers use 4-bit quantization with groups of 64. Sampling temperature is 0.8. The benchmark uses the command settings below with importance weighting disabled.
+- The sweep ran **25 jobs**, taking about **117 minutes of training** plus evaluation. Each job saves a JSON result, a text log, and a checkpoint under `sfc/reproduction/benchmark/`.
+- Regular Adaptive ran across all five seeds first. The other four configurations followed in the same order for each seed. The commands below follow that order. Local timings depend on hardware and system load.
 
 ```sh
 (
 set -e
-mkdir -p sfc/reproduction
+mkdir -p sfc/reproduction/benchmark
 
 run_one() {
   seed="$1"
   sampler="$2"
   shift 2
-  folder="sfc/reproduction/seed${seed}-${sampler}"
+  folder="sfc/reproduction/benchmark/seed${seed}-${sampler}"
   echo "Running seed $seed, $sampler"
   python -u sfc/countdown_grpo.py \
     --start-adapter sfc/countdown_grpo.safetensors \
-    --quantized-rollout --lag 8 --lr 2e-5 \
+    --quantized-rollout --lag 8 --lr 5e-6 \
     --steps 64 --seed "$seed" --prompts 3 --group 8 --epochs 2 \
     --limit 32 --temperature 0.8 \
     --eval-every 8 --eval-rows 48 --eval-samples 2 \
@@ -127,36 +127,27 @@ run_one() {
 }
 
 for seed in 0 1 2 3 4; do
-  if [ "$((seed % 2))" -eq 0 ]; then
-    run_one "$seed" sfc-head --method sfc-head
-    run_one "$seed" sfc-top-adaptive --method sfc-top-adaptive
-  else
-    run_one "$seed" sfc-top-adaptive --method sfc-top-adaptive
-    run_one "$seed" sfc-head --method sfc-head
-  fi
-done
-
-for sampler in sfc-top128 sfc-iid128; do
-  for seed in 0 1 2 3 4; do
-    run_one "$seed" "$sampler" --method "$sampler"
-  done
+  run_one "$seed" sfc-top-adaptive --method sfc-top-adaptive
 done
 
 for seed in 0 1 2 3 4; do
+  run_one "$seed" sfc-head --method sfc-head
+  run_one "$seed" sfc-top128 --method sfc-top128
+  run_one "$seed" sfc-iid128 --method sfc-iid128
   run_one "$seed" adaptive-skip --method sfc-top-adaptive --skip-zero-groups
 done
 
-python sfc/status.py sfc/reproduction
+python sfc/status.py sfc/reproduction/benchmark
 )
 ```
 
 ### 4. Rebuild the results table
 
-- The script below works with the [included results and logs](sfc/grpo_sfc/long_stability) or with a fresh sweep. Pass `sfc/reproduction` in place of `sfc/grpo_sfc/long_stability` to summarize your own runs.
+- The script below works with the [included results and logs](sfc/benchmark) or with a fresh sweep. Pass `sfc/reproduction/benchmark` in place of `sfc/benchmark` to summarize your own runs.
 - The final score averages round 64 across seeds. The mean across checks averages rounds 8 through 64. Bytes per token divide the total packet bytes by the total generated tokens across all five seeds. Local time sums the measured round times across the five seeds.
 
 ```sh
-python - sfc/grpo_sfc/long_stability <<'PY'
+python - sfc/benchmark <<'PY'
 import json
 import sys
 from pathlib import Path
@@ -173,7 +164,7 @@ methods = {
 print("| Sampler | Final solves / 96 | Mean across checks | Sustained drops | Bytes/token | Local training time ↓ |")
 print("|---|---:|---:|---:|---:|---:|")
 for suffix, label in methods.items():
-    runs = [json.loads(p.read_text()) for p in sorted(root.rglob(f"seed*-{suffix}.json"))]
+    runs = [json.loads(p.read_text()) for p in sorted(root.glob(f"seed*-{suffix}.json"))]
     assert sorted(run["settings"]["seed"] for run in runs) == list(range(5)), label
     assert all([e["round"] for e in run["evaluations"]] == list(range(0, 65, 8)) for run in runs), label
     checks = [[e["solves"] for e in run["evaluations"][1:]] for run in runs]

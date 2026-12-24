@@ -21,4 +21,3 @@ __pycache__/
 *.pid
 *.safetensors
 !/sfc/countdown_grpo.safetensors
-!/sfc/grpo_sfc/long_stability/seed0-sfc-head.safetensors

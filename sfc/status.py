@@ -6,7 +6,7 @@ import json
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-DEFAULT = HERE / "grpo_sfc" / "long_stability"
+DEFAULT = HERE / "benchmark"
 
 
 def summarize(path, root):

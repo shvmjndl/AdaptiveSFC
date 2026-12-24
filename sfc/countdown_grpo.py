@@ -150,6 +150,7 @@ def sample(
     shadow_rng=None,
     packets=None,
     deferred=None,
+    include_action_logp=False,
 ):
     def scale(_, logits):
         return logits.astype(mx.float32) / temperature
@@ -169,7 +170,15 @@ def sample(
         if deferred is not None:
             deferred.append((token, logp))
         elif packets is not None:
-            packets.append(shadow_packet(np.asarray(logp), token, shadow_rng, method))
+            packets.append(
+                shadow_packet(
+                    np.asarray(logp),
+                    token,
+                    shadow_rng,
+                    method,
+                    include_action_logp=include_action_logp,
+                )
+            )
         if token in tokenizer.eos_token_ids:
             break
     answer = tokenizer.decode([t for t in tokens if t not in tokenizer.eos_token_ids])
@@ -298,6 +307,7 @@ def run(args):
                     shadow_rng=shadow_rng,
                     packets=packets,
                     deferred=deferred,
+                    include_action_logp=args.importance_cap is not None,
                 )
                 group.append(completion)
                 if packets is not None:
@@ -316,6 +326,7 @@ def run(args):
                                     token,
                                     shadow_rng,
                                     args.method,
+                                    include_action_logp=args.importance_cap is not None,
                                 )
                                 for token, logp in scores
                             )
@@ -346,7 +357,12 @@ def run(args):
                     np.array([reward for _, reward in group], dtype=np.float32)
                 )
                 value, grad = microbatch_gradient(
-                    model, args.method, metadata, weights, temperature=args.temperature
+                    model,
+                    args.method,
+                    metadata,
+                    weights,
+                    temperature=args.temperature,
+                    importance_cap=args.importance_cap,
                 )
                 objective += value
                 for key, g in grad.items():
@@ -467,7 +483,17 @@ if __name__ == "__main__":
     )
     parser.add_argument("--output", type=Path, default=ROOT / "sfc/run.json")
     parser.add_argument("--skip-zero-groups", action="store_true")
+    parser.add_argument(
+        "--importance-cap", type=float, help="Cap the detached token importance ratio"
+    )
     args = parser.parse_args()
+    if args.importance_cap is not None and (
+        args.method != "sfc-top-adaptive"
+        or not np.isfinite(args.importance_cap)
+        or args.importance_cap <= 0
+    ):
+        parser.error("--importance-cap requires Adaptive and a finite positive cap")
+
     if (
         args.group < 2
         or (args.skip_zero_groups and args.method != "sfc-top-adaptive")

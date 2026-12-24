@@ -9,7 +9,9 @@ from mlx import nn
 from mlx.utils import tree_flatten, tree_unflatten
 
 
-def microbatch_gradient(model, method, group, advantages, *, temperature=1.0):
+def microbatch_gradient(
+    model, method, group, advantages, *, temperature=1.0, importance_cap=None
+):
     # Use a single padded forward pass, then score only generated positions.
     length = max(len(a) + len(b) - 1 for a, b, *_ in group)
     tokens = []
@@ -45,11 +47,19 @@ def microbatch_gradient(model, method, group, advantages, *, temperature=1.0):
         )
         probabilities = np.asarray(mx.softmax(logits, axis=-1, precise=True))
         directions = np.empty_like(probabilities)
-        for i, ((all_ids, _, head_q), p) in enumerate(zip(records, probabilities)):
+        for i, ((all_ids, action_logp, head_q), p) in enumerate(
+            zip(records, probabilities)
+        ):
             p = p.astype(np.float64)
             p /= p.sum()
             head = all_ids[1:]
             head_q = head_q.astype(np.float64)
+            if importance_cap is not None:
+                # Use the original trainer probability, before filling the sampler tail.
+                log_ratio = (
+                    np.log(max(p[all_ids[0]], np.finfo(float).tiny)) - action_logp
+                )
+                adv[i] *= np.exp(min(np.log(importance_cap), log_ratio))
             p[head] = 0.0
             p *= max(0.0, 1.0 - head_q.sum()) / p.sum()
             p[head] = head_q
