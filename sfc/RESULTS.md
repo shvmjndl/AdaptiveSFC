@@ -6,13 +6,13 @@ The 25 benchmark runs used Qwen3-0.6B, a 4-bit generator, a BF16 trainer, an eig
 
 All five configurations started at 58 correct answers out of 96.
 
-| Sampler | Final solves / 96 | Mean across checks | Sustained drops | Bytes/token | Local training time ↓ |
+| Sampler | Final solves / 96 ↑ | Mean across checks ↑ | Sustained drops ↓ | Bytes/token ↓ | Local training time ↓ |
 |---|---:|---:|---:|---:|---:|
 | SFC hf blog head + sampled tail | 49.4 | 51.1 | 1/5 | 61.00 | 1,358 s |
-| Top-128 + modeled tail | 50.0 | 51.4 | 0/5 | 1,024.00 | 1,471 s |
+| Top-128 + modeled tail | **50.0** | **51.4** | **0/5** | 1,024.00 | 1,471 s |
 | MC-128 | 49.6 | 51.1 | 2/5 | 512.00 | 1,319 s |
-| Adaptive 2/4/8 (OUR) | 49.4 | 51.0 | 0/5 | 19.12 | 1,263 s |
-| Adaptive 2/4/8 + skip (OUR) | 49.4 | 51.0 | 0/5 | 7.27 | 1,583 s |
+| Adaptive 2/4/8 (OUR) | 49.4 | 51.0 | **0/5** | 19.12 | **1,263 s** |
+| Adaptive 2/4/8 + skip (OUR) | 49.4 | 51.0 | **0/5** | **7.27** | 1,583 s |
 
 A sustained drop means two consecutive post-training checks at 48/96 or below. Bytes per token count only the vocabulary packets, averaged over all generated tokens. Local training time totals all five seeds and excludes evaluation. The configurations ran in sequence, so timing reflects local conditions during each run.
 
