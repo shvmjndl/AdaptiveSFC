@@ -2,6 +2,8 @@
 
 Score Function Centering (SFC) uses the generator’s token probabilities to adjust the trainer’s update. At each position, the generator has a probability for every possible next token. Sending that full list would be expensive, so each sampler sends a small packet that helps the trainer estimate it.
 
+**Adaptive 2/4/8 (OUR) cut vocabulary bandwidth by 98% versus Top-128, had the fastest local training time of all five configurations, and tied for the fewest sustained drops.** It finished within 0.6 held-out solves of Top-128 across five paired Countdown seeds.
+
 ## How the samplers work
 
 The **head** is the set of most likely next tokens. The **tail** is everything else.
@@ -53,9 +55,10 @@ A sustained drop means two consecutive post-training checks at 48/96 or below. B
 
 ## Conclusion
 
-- Adaptive 2/4/8 (OUR) averaged **49.4/96**, within **0.6 solves** of Top-128. Both had **zero sustained drops across five seeds**. The SFC hf blog sampler had one, and MC-128 had two.
-- Adaptive 2/4/8 (OUR) sent **19.12 bytes per token**, about **98% fewer** than Top-128 and **69% fewer** than the SFC hf blog sampler. It took about **14% less local training time** than Top-128 in this sweep.
-- Adaptive 2/4/8 + skip (OUR) matched the regular Adaptive scores at every check and sent **7.27 bytes per token**, a further **62% reduction**. It took about **25% longer** than regular Adaptive locally.
+- **Fastest local training.** Adaptive 2/4/8 (OUR) took **1,263 seconds** across five seeds, about **14% less time** than Top-128. It sent **19.12 bytes per token**, compared with **1,024** for Top-128 and **61** for the SFC hf blog sampler.
+- **Tied for best stability.** Adaptive 2/4/8 (OUR), Adaptive 2/4/8 + skip (OUR), and Top-128 all had **zero sustained drops**. The SFC hf blog sampler had one and MC-128 had two.
+- **Close held-out scores.** Adaptive 2/4/8 (OUR) averaged **49.4/96** at round 64, tying the SFC hf blog sampler and finishing **0.2 solves** behind MC-128 and **0.6** behind Top-128.
+- **Lowest bandwidth with skipping.** Adaptive 2/4/8 + skip (OUR) sent just **7.27 bytes per token** and matched regular Adaptive at every held-out check. It took about **25% longer** locally.
 
 ## Reproduce the comparison
 
