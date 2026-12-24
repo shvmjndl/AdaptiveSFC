@@ -16,6 +16,12 @@ The **head** is the set of most likely next tokens. The **tail** is everything e
 
 For example, if the top two tokens have a combined probability of 99.95%, Adaptive 2/4/8 (OUR) sends just those two. The trainer uses its own probabilities to divide the remaining 0.05% among the other tokens.
 
+### Baseline references
+
+- **SFC hf blog head + sampled tail.** Our benchmark uses five exact head tokens and five independent tail draws, following the blog’s head-and-tail approach. [Yihua Zhang’s SFC blog](https://huggingface.co/blog/NormalUhr/sfc)
+- **Top-128 + modeled tail.** Our implementation follows Marek and Ryabinin’s method of keeping the top 128 sampler probabilities and filling the tail with the trainer’s probabilities, rescaled to the sampler’s remaining mass. [Paper](https://arxiv.org/abs/2609.20807) · [Reference implementation](https://github.com/martin-marek/score-centering)
+- **MC-128.** We implemented the blog’s plain Monte Carlo estimator with 128 independent draws from the full vocabulary. The 128-draw budget is our benchmark setting. [Monte Carlo estimator in the SFC blog](https://huggingface.co/blog/NormalUhr/sfc)
+
 ## Training task and data
 
 The model solves **Countdown arithmetic puzzles**. It gets three integers and a target, then writes one expression that reaches the target using each given number exactly once. For example, given `4, 7, 9` and a target of `12`, it could answer `7 + 9 - 4`.
