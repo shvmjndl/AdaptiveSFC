@@ -21,6 +21,5 @@ A sustained drop means two consecutive post-training checks at 48/96 or below. B
 - Adaptive 2/4/8 (OUR) averaged **49.4/96**, within **0.6 solves** of Top-128. Both had **zero sustained drops across five seeds**. The SFC hf blog sampler had one, and MC-128 had two.
 - Adaptive 2/4/8 (OUR) sent **19.12 bytes per token**, about **98% fewer** than Top-128 and **69% fewer** than the SFC hf blog sampler. It took about **14% less local training time** than Top-128 in this sweep.
 - Adaptive 2/4/8 + skip (OUR) matched the regular Adaptive scores at every check and sent **7.27 bytes per token**, a further **62% reduction**. It took about **25% longer** than regular Adaptive locally.
-- All runs finished below their starting score of **58/96**.
 
 [Per-seed results and logs](benchmark) · [Training setup and reproduction commands](../README.md#reproduce-the-comparison)
