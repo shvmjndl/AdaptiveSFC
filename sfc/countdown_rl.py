@@ -7,6 +7,7 @@ import mlx.core as mx
 import numpy as np
 from mlx import nn
 from mlx.utils import tree_flatten, tree_unflatten
+from sampler import MODELED_TAIL_METHODS
 
 
 def microbatch_gradient(
@@ -38,7 +39,7 @@ def microbatch_gradient(
         embedding = m.model.embed_tokens.weight[index]
         return hidden.astype(mx.float32), embedding.astype(mx.float32)
 
-    modeled_tail = method in ("sfc-top128", "sfc-top-adaptive")
+    modeled_tail = method in MODELED_TAIL_METHODS
     if modeled_tail:
         # The learner's distribution is a detached control variate.
         state = model.model(tokens)[batch, positions]

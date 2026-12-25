@@ -2,7 +2,7 @@
 
 Score Function Centering (SFC) uses the generator’s token probabilities to adjust the trainer’s update. At each position, the generator has a probability for every possible next token. Sending that full list would be expensive, so each sampler sends a small packet that helps the trainer estimate it.
 
-**Adaptive 2/4/8 (OUR) cut vocabulary bandwidth by 98% versus Top-128, had the fastest local training time of all five configurations, and tied for the fewest sustained drops.** It finished within 0.6 held-out solves of Top-128 across five paired Countdown seeds.
+**Adaptive 2/4/8 (OUR) cut vocabulary bandwidth by 98% versus Top-128, had the fastest local training time of all seven configurations, and tied for the fewest sustained drops.** It finished within 0.6 held-out solves of Top-128 across five paired Countdown seeds.
 
 ## How the samplers work
 
@@ -12,6 +12,7 @@ The **head** is the set of most likely next tokens. The **tail** is everything e
 |---|---|
 | SFC hf blog head + sampled tail | Sends the five most likely tokens and their probabilities, plus five random draws from the tail. Each draw represents an equal share of the remaining probability. |
 | Top-128 + modeled tail | Sends the 128 most likely tokens and their probabilities. The trainer divides the remaining probability among the other tokens using its own predictions. |
+| Fixed Top-4 and Top-8 | Always send exactly four or eight probabilities. They use the same packet format and trainer-modeled tail as Adaptive. |
 | MC-128 | Makes 128 independent draws from the full vocabulary and sends only the token IDs. Each draw counts equally, including repeats. |
 | Adaptive 2/4/8 (OUR) | Sends the top two tokens if they cover at least 99.9% of the generator’s probability. Otherwise it tries four, then falls back to eight. The trainer fills in the tail using its own predictions. |
 | Adaptive 2/4/8 + skip (OUR) | Uses Adaptive 2/4/8 (OUR). If every answer in a group gets the same reward, the group contributes no training update and sends no vocabulary packets. |
@@ -41,13 +42,15 @@ During training, an arithmetic checker gives **1** for a valid solution and **0*
 
 ## Results
 
-All five configurations started at 58 correct answers out of 96.
+All seven configurations started at 58 correct answers out of 96.
 
 | Sampler | Final solves / 96 ↑ | Mean across checks ↑ | Sustained drops ↓ | Bytes/token ↓ | Local training time ↓ |
 |---|---:|---:|---:|---:|---:|
 | SFC hf blog head + sampled tail | 49.4 | 51.1 | 1/5 | 61.00 | 1,358 s |
 | Top-128 + modeled tail | **50.0** | **51.4** | **0/5** | 1,024.00 | 1,471 s |
 | MC-128 | 49.6 | 51.1 | 2/5 | 512.00 | 1,319 s |
+| Fixed Top-4 + modeled tail | 49.6 | 50.9 | **0/5** | 29.00 | 1,290 s |
+| Fixed Top-8 + modeled tail | 49.0 | 50.8 | 2/5 | 57.00 | 1,307 s |
 | Adaptive 2/4/8 (OUR) | 49.4 | 51.0 | **0/5** | 19.12 | **1,263 s** |
 | Adaptive 2/4/8 + skip (OUR) | 49.4 | 51.0 | **0/5** | **7.27** | 1,583 s |
 
@@ -58,6 +61,7 @@ A sustained drop means two consecutive post-training checks at 48/96 or below. B
 - **Fastest local training.** Adaptive 2/4/8 (OUR) took **1,263 seconds** across five seeds, about **14% less time** than Top-128. It sent **19.12 bytes per token**, compared with **1,024** for Top-128 and **61** for the SFC hf blog sampler.
 - **Tied for best stability.** Adaptive 2/4/8 (OUR), Adaptive 2/4/8 + skip (OUR), and Top-128 all had **zero sustained drops**. The SFC hf blog sampler had one and MC-128 had two.
 - **Close held-out scores.** Adaptive 2/4/8 (OUR) averaged **49.4/96** at round 64, tying the SFC hf blog sampler and finishing **0.2 solves** behind MC-128 and **0.6** behind Top-128.
+- **Smaller packets than fixed heads.** Adaptive 2/4/8 (OUR) used **34% fewer bytes** than fixed Top-4, with **0/5 sustained drops** for both and a final mean within **0.2 solves**. It used **66% fewer bytes** than fixed Top-8 and had fewer sustained drops (**0/5 vs. 2/5**).
 - **Lowest bandwidth with skipping.** Adaptive 2/4/8 + skip (OUR) sent just **7.27 bytes per token** and matched regular Adaptive at every held-out check. It took about **25% longer** locally.
 
 ## Reproduce the comparison
@@ -108,11 +112,11 @@ print(f"{len(train)} training puzzles, {len(held)} held-out puzzles")
 PY
 ```
 
-### 3. Run all five configurations
+### 3. Run all seven configurations
 
 - All runs start from the [included GRPO adapter](sfc/countdown_grpo.safetensors) with a fresh Adam optimizer. LoRA uses rank 8 and scale 8 on the query and value projections of the last four layers. Generator linear layers use 4-bit quantization with groups of 64. Sampling temperature is 0.8. The benchmark uses the command settings below with importance weighting disabled.
-- The sweep ran **25 jobs**, taking about **117 minutes of training** plus evaluation. Each job saves a JSON result, a text log, and a checkpoint under `sfc/reproduction/benchmark/`.
-- Regular Adaptive ran across all five seeds first. The other four configurations followed in the same order for each seed. The commands below follow that order. Local timings depend on hardware and system load.
+- The sweep ran **35 jobs**, taking about **160 minutes of training** plus evaluation. Each job saves a JSON result, a text log, and a checkpoint under `sfc/reproduction/benchmark/`.
+- Regular Adaptive ran across all five seeds first. The four original baselines and variants followed, then the fixed Top-4 and Top-8 runs. The commands below follow that order. Local timings depend on hardware and system load.
 
 ```sh
 (
@@ -145,6 +149,11 @@ for seed in 0 1 2 3 4; do
   run_one "$seed" adaptive-skip --method sfc-top-adaptive --skip-zero-groups
 done
 
+for seed in 0 1 2 3 4; do
+  run_one "$seed" sfc-top4 --method sfc-top4
+  run_one "$seed" sfc-top8 --method sfc-top8
+done
+
 python sfc/status.py sfc/reproduction/benchmark
 )
 ```
@@ -166,11 +175,14 @@ methods = {
     "sfc-head": "SFC hf blog head + sampled tail",
     "sfc-top128": "Top-128 + modeled tail",
     "sfc-iid128": "MC-128",
+    "sfc-top4": "Fixed Top-4 + modeled tail",
+    "sfc-top8": "Fixed Top-8 + modeled tail",
     "sfc-top-adaptive": "Adaptive 2/4/8 (OUR)",
     "adaptive-skip": "Adaptive 2/4/8 + skip (OUR)",
 }
 print("| Sampler | Final solves / 96 ↑ | Mean across checks ↑ | Sustained drops ↓ | Bytes/token ↓ | Local training time ↓ |")
 print("|---|---:|---:|---:|---:|---:|")
+rows = []
 for suffix, label in methods.items():
     runs = [json.loads(p.read_text()) for p in sorted(root.glob(f"seed*-{suffix}.json"))]
     assert sorted(run["settings"]["seed"] for run in runs) == list(range(5)), label
@@ -181,8 +193,18 @@ for suffix, label in methods.items():
     packet_bytes = sum(r["shadow_bytes"] for r in rounds)
     tokens = sum(r["tokens"] for r in rounds)
     seconds = sum(r["round_seconds"] for r in rounds)
-    print(f"| {label} | {mean(s[-1] for s in checks):.1f} | "
-          f"{mean(mean(s) for s in checks):.1f} | {drops}/5 | "
-          f"{packet_bytes / tokens:,.2f} | {seconds:,.0f} s |")
+    rows.append((label, (mean(s[-1] for s in checks), mean(mean(s) for s in checks),
+                         drops, packet_bytes / tokens, seconds)))
+
+best = [choose(values) for choose, values in zip(
+    (max, max, min, min, min), zip(*(values for _, values in rows))
+)]
+formats = (".1f", ".1f", "d", ",.2f", ",.0f")
+units = ("", "", "/5", "", " s")
+for label, values in rows:
+    cells = [format(value, spec) + unit for value, spec, unit in zip(values, formats, units)]
+    cells = [f"**{cell}**" if value == winner else cell
+             for cell, value, winner in zip(cells, values, best)]
+    print("| " + " | ".join([label, *cells]) + " |")
 PY
 ```
